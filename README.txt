@@ -12,3 +12,7 @@ index.html, styles.css, app.js, playerjs.js
 
 The HTML uses new cache-busting version strings (20261128-tvgrid1).
 No Supabase database/schema changes are required.
+
+
+SIDEBAR UPDATE:
+Desktop/Android TV: sidebar is collapsed by default and expands when mouse hovers over it or keyboard/TV remote focus enters it. It collapses when pointer/focus leaves. Mobile drawer behavior is unchanged.
