@@ -322,55 +322,37 @@ body { overflow-y:auto !important; }
 }
 
 
-/* 12-second poster preview with audio on mouse hover / Android TV focus. */
-.movie-card .poster{position:relative;overflow:hidden;}
-.poster-preview-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;z-index:1;display:block;}
-.movie-card.is-previewing .poster img{visibility:hidden;}
-.movie-card.is-previewing .poster-badge,.movie-card.is-previewing .poster-type{z-index:2;}
+/* Mobile catalog: three landscape poster columns, matching the requested compact layout. */
+@media (max-width: 899px) {
+  .movie-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px 9px !important; }
+  .poster { aspect-ratio: 16 / 9 !important; border-radius: 9px; }
+  .poster-badge { top: 6px; left: 6px; font-size: 8px; padding: 4px 5px; }
+  .poster-type { right: 5px; bottom: 5px; font-size: 8px; padding: 3px 5px; }
+  .movie-info { padding: 7px 1px; }
+  .movie-title { font-size: 12px !important; }
+  .movie-meta { font-size: 10px !important; margin-top: 4px; }
+}
 
-
-/* RESTORE requested original home catalogue: landscape thumbnails, 3 columns */
-/* Keep the old home layout: sidebar + top bar + filter chips + wide movie thumbnails. */
-.main-content.tv-catalog { padding-top:66px !important; }
-.main-content.tv-catalog .home-banner { display:none !important; }
-.tv-catalog .catalog-section { padding-top:8px !important; }
-.tv-catalog .movie-grid {
-  display:grid !important;
-  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
-  grid-auto-flow:row !important;
-  gap:24px 18px !important;
-  overflow:visible !important;
-  width:100% !important;
+/* The player opens as a full-screen view immediately after tapping a poster. */
+.player-dialog.tv-player-dialog {
+  position: fixed; inset: 0; margin: 0;
+  width: 100vw; max-width: none; height: 100vh; height: 100dvh;
+  max-height: none; padding: 0; border: 0; border-radius: 0;
+  overflow: hidden; background: #000;
 }
-.tv-catalog .movie-card { min-width:0 !important; width:100% !important; }
-.tv-catalog .poster {
-  width:100% !important;
-  height:auto !important;
-  aspect-ratio:16 / 9 !important;
-  border-radius:11px !important;
-  overflow:hidden !important;
+.player-dialog.tv-player-dialog .tv-player-top {
+  height: 54px; margin: 0; padding: 0 14px;
+  background: #101010; border-bottom: 1px solid #292929;
 }
-.tv-catalog .poster img {
-  display:block !important;
-  width:100% !important;
-  height:100% !important;
-  aspect-ratio:16 / 9 !important;
-  object-fit:cover !important;
+.player-dialog.tv-player-dialog .player-frame-wrap {
+  width: 100%; height: calc(100vh - 54px); height: calc(100dvh - 54px);
+  margin: 0; aspect-ratio: auto; border: 0; border-radius: 0;
 }
-.tv-catalog .movie-info { padding:10px 3px 2px !important; }
-.tv-catalog .movie-title { font-size:16px !important; line-height:1.35 !important; }
-.tv-catalog .movie-meta { font-size:12px !important; }
-@media (min-width:900px) {
-  :root { --sidebar:230px; }
-  .main-content.tv-catalog { margin-left:var(--sidebar) !important; padding-left:30px !important; padding-right:30px !important; }
-  .tv-catalog .movie-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+.player-dialog.tv-player-dialog .player-frame-wrap iframe,
+.player-dialog.tv-player-dialog .player-frame-wrap video {
+  width: 100%; height: 100%; max-height: none !important; object-fit: contain; background: #000;
 }
-@media (max-width:899px) {
-  .tv-catalog .movie-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:18px 12px !important; }
-  .tv-catalog .poster { aspect-ratio:16 / 9 !important; }
-  .tv-catalog .poster img { aspect-ratio:16 / 9 !important; }
+@media (orientation: landscape) {
+  .player-dialog.tv-player-dialog .tv-player-top { height: 44px; }
+  .player-dialog.tv-player-dialog .player-frame-wrap { height: calc(100vh - 44px); height: calc(100dvh - 44px); }
 }
-/* Modal remains a tall poster frame with the Watch button over the image center. */
-.movie-dialog { width:min(520px,calc(100vw - 28px)) !important; max-height:92vh !important; overflow:hidden !important; }
-.movie-dialog .dialog-poster { aspect-ratio:2 / 3 !important; background-size:contain !important; background-position:center !important; }
-.movie-dialog .poster-watch-button { left:50% !important; top:50% !important; transform:translate(-50%,-50%) !important; }
