@@ -356,3 +356,30 @@ body { overflow-y:auto !important; }
   .player-dialog.tv-player-dialog .tv-player-top { height: 44px; }
   .player-dialog.tv-player-dialog .player-frame-wrap { height: calc(100vh - 44px); height: calc(100dvh - 44px); }
 }
+
+/* Final catalog layout: four desktop columns; keep complete poster artwork visible. */
+.movie-grid,
+.tv-catalog .movie-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  grid-auto-flow: row !important;
+  gap: 22px 16px !important;
+}
+.poster,
+.tv-catalog .poster {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9 !important;
+  overflow: hidden !important;
+  background: #080808 !important;
+}
+.poster img,
+.tv-catalog .poster img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+
+.poster-preview-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;z-index:1;display:block;}
